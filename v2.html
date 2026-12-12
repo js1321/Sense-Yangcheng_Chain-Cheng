@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>澄链 V2 · 阳澄湖礼盒查验演示</title>
+  <link rel="stylesheet" href="./cheng.css">
+</head>
+<body class="cc-body">
+  <div class="cc-header">
+    <div class="cc-wrap">
+      <div class="cc-brand">
+        <img src="./logo.svg" alt="澄链" style="width:36px;height:36px;border-radius:9px">
+        <div>
+          <div class="name">澄链 <span style="font-weight:400;font-size:14px;opacity:.85">Chain Cheng</span></div>
+          <div class="slogan">一箱一码 · 阳澄湖礼盒身份演示</div>
+        </div>
+        <div style="flex:1"></div>
+        <a id="stores" href="#stores" style="color:#fff;font-size:13px;text-decoration:none">门店查询</a>
+      </div>
+    </div>
+  </div>
+  <div class="cc-wrap">
+    <style>
+.cc-header{padding:18px 0}.cc-brand{flex-wrap:wrap}.cc-wrap{max-width:560px}
+nav{display:flex;gap:6px;margin:14px 0 4px}button,input,select{font:inherit}
+nav button,.mini{cursor:pointer;color:var(--cc-blue);background:white;border:1px solid #cadbdc;padding:9px 12px;border-radius:10px;font-size:14px}
+nav button{flex:1;padding:10px 1px}nav [aria-current=true]{background:#0b3d5c;border-color:#0b3d5c;color:white}
+.cc-btn{background:#116d70}.cc-badge{color:#166365}.cc-note{color:#525c63}
+.cc-state.yellow{background:#93620d}.cc-state.green{background:#187445}.cc-state.gray{background:#566470}
+.cc-actions>*{flex:1;min-width:0}.cc-actions{flex-wrap:wrap}.cc-input{margin-top:6px}
+.cc-header a{color:white}a{color:#12686c}label{display:block;margin:10px 0 2px}
+h2{margin:0;font-size:20px;color:var(--cc-blue)}p{margin:6px 0}
+.sample{background:linear-gradient(120deg,#0b3d5c,#16666a);color:white;border-radius:12px;padding:14px;margin:12px 0;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.sample b{letter-spacing:2px;font-size:18px}button:focus-visible,a:focus-visible{outline:3px solid #df9630}
+@media(max-width:375px){.cc-actions .cc-btn{font-size:14px;padding:10px 4px}.cc-brand .slogan{font-size:11px}.cc-header .cc-wrap{padding:0 10px}.cc-brand{gap:6px}}
+</style>
+<div class="cc-notice"><strong>V2 互动演示</strong> · 仅使用虚构礼盒数据，操作保存在当前浏览器。请勿输入真实商品信息。平台码不代表官方产地认证。</div>
+<nav aria-label="选择演示角色"><button data-tab="verify">礼盒查验</button><button data-tab="merchant">商户工作台</button><button data-tab="admin">平台管理</button></nav>
+<main id="stage"></main>
+<div class="cc-actions"><a href="v1.html">体验 V1 溯源</a><button class="mini" id="resetDemo">重置本地演示</button></div>
+<script src="demo.js"></script>
+
+    <div class="cc-footer">
+      澄链 Chain Cheng · 礼盒数字防伪与消费者服务平台<br>
+      本平台身份码有效性仅代表二维码由澄链登记 · 官方产地信息尚未接入验证
+    </div>
+  </div>
+</body>
+</html>

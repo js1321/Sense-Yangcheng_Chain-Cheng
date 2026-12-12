@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>澄链 V1 · 阳澄湖溯源演示</title>
+<style>
+:root{font-family:system-ui,"Microsoft YaHei",sans-serif;color:#292524;background:#fffbeb;font-size:14px}*{box-sizing:border-box}body{margin:0}.page{max-width:520px;min-height:100vh;margin:auto;background:white;box-shadow:0 4px 30px #064e3b18}header{padding:30px 24px;background:#065f46;color:white}header p{color:#a7f3d0;font-size:12px}h1{font-size:24px;margin:6px 0}h2{font-size:17px;margin:0 0 12px}h3{font-size:15px;margin:0 0 10px}main{padding:18px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}.card{border:1px solid #e7e5e4;background:#fafaf9;border-radius:14px;padding:18px}.brand{background:#fef3c7;border:0;border-radius:0;padding:20px 24px}.box{background:linear-gradient(120deg,#f59e0b,#f97316);color:white;border:0}.box button{background:white;color:#c2410c}.review{background:#ecfdf580;border-color:#a7f3d0}p{line-height:1.7;margin:8px 0}.muted{font-size:12px;color:#78716c}.badge{display:inline-block;background:#047857;color:white;border-radius:5px;padding:4px 8px;margin:4px 4px 0 0;font-size:12px}label{display:block;font-size:12px;margin-top:12px}input,textarea,select,button{font:inherit;width:100%;border-radius:8px;padding:10px;margin-top:6px}input,textarea,select{border:1px solid #d6d3d1;background:white}button{border:0;background:#047857;color:white;font-weight:650;cursor:pointer}button:disabled{opacity:.5;cursor:wait}.mono,pre{font-family:ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap;font-size:12px}a{color:#047857;overflow-wrap:anywhere}#message{margin:0;padding:14px 20px;background:#f0fdf4;white-space:pre-wrap;overflow-wrap:anywhere}#message.error{background:#fef2f2;color:#991b1b}summary{cursor:pointer;font-weight:600}.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}footer{padding:22px;text-align:center;color:#78716c;font-size:11px;border-top:1px solid #e7e5e4}.state{color:#047857;font-weight:600}#hashOutput{background:white;padding:10px;border:1px solid #a7f3d0;border-radius:8px;margin-top:10px}small{display:block;margin-top:8px}.hidden{display:none}
+input{min-width:0;max-width:100%}button:disabled{cursor:not-allowed}summary{cursor:pointer}#message{line-height:1.6}</style>
+</head>
+<body><div class="page">
+<header><small>V1 · 浏览器模拟演示 · 未连接 Fabric</small><h1>澄链 · 阳澄湖可信溯源</h1><p>产量配额 · 单码单评 · 水乡印记</p><p style="color:white">本页只演示流程，不上链、不认证产地。请使用虚构信息，评价仅保留在当前浏览器。</p>
+<div style="display:flex;gap:10px"><button id="example">加载示例码</button><button id="resetDemo">重置演示</button></div>
+<a style="display:inline-block;color:white;margin-top:15px" href="v2.html">体验 V2 礼盒查验 →</a></header>
+<div id="message" role="status" aria-live="polite">正在读取溯源码…</div>
+<section class="brand"><h2 id="farmerName">等待演示蟹农信息</h2><p id="farmerId" class="muted">所有配额与评价均从演示读取</p><span id="totalQuota" class="badge">年度配额 —</span><span id="remainingQuota" class="badge">剩余配额 —</span></section>
+<main>
+<section class="card box"><h3>🎁 水乡印记文化胶囊盲盒</h3><p id="capsule-content">打开盲盒，了解阳澄湖水乡文化与大闸蟹辨伪知识。</p><button id="mystery">打开文化盲盒</button></section>
+<section class="card"><h3>🛡️ 防伪溯源验真</h3><label>溯源码<input id="codeInput" placeholder="CC-…"></label><button id="lookup">查询演示记录</button><p id="trace" class="mono">尚未查询</p><p class="muted">配额限制发码总量；扫码记录不能单独证明实物产地，请同时核验实物与购买凭证。</p></section>
+<section class="card review"><h3>✍️ 消费者可信评价存证</h3><button id="consume" disabled>确认收货并核销</button><label>开箱实拍（最多 20 MB）<input id="photoInput" type="file" accept="image/*"></label><div id="hashOutput" class="mono">图片 SHA-256：等待选择图片</div><label>评分<select id="rating"><option value="5">5 · 非常满意</option><option value="4">4 · 满意</option><option value="3">3 · 一般</option><option value="2">2 · 不满意</option><option value="1">1 · 很不满意</option></select></label><label>评价内容<textarea id="comment" maxlength="1000" rows="3" placeholder="分享您的开箱体验…"></textarea></label><p class="muted">原图只在浏览器计算哈希，不上传。请自行保留原图以便后续核验。</p><button id="submit" disabled>保存模拟评价</button></section>
+<section class="card"><h3>演示评价记录</h3><pre id="reviewRecord">尚未查询</pre><label>选择原图核验演示哈希<input id="verifyPhoto" type="file" accept="image/*"></label><p id="verifyResult" class="muted"></p></section>
+<details class="card"><summary>本地演示：管理员与蟹农操作</summary><p class="muted">在本机体验追加配额与生成新码。示例身份绑定 FARMER_001。</p><label>蟹农 ID<input id="farmer" value="FARMER_001" readonly></label><label>年度<input id="year" value="2026" readonly maxlength="4"></label><label>追加配额数量<input id="amount" type="number" min="1" max="1000000000" value="1"></label><button id="issue">发放／追加配额</button><label>批次 ID<input id="batch" value="BATCH_2026_01"></label><button id="generate">生成唯一溯源码</button><p id="newCode" class="mono"></p></details>
+</main><footer>澄链 Chain Cheng © 2026 · 阳澄湖中小蟹农数字品牌赋能计划</footer>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const capsules=[
+'【巴解传说】民间传说把最早食蟹的故事与巴解治水联系在一起。这是一则水乡文化传说，并非产地认证依据。',
+'【辨伪科普】青背、白肚、金爪、黄毛是常见辨蟹说法，但外观不能独立证明阳澄湖产地。请结合生产记录、购买凭证和演示信息。',
+'【蟹农纪实】每一枚溯源码对应一份已扣减的年度配额；配额额度应由协会依据实际养殖核验结果发放。',
+'【水乡记忆】阳澄湖的渔事、舟楫与食蟹习俗，构成江南鱼米之乡的生活记忆。'];
+let trace=null,record=null,imageHash='',hashVersion=0,busy=false,pendingGenerate=null;
+function message(text,error=false){$('message').textContent=text;$('message').classList.toggle('error',error)}
+function buttons(){document.querySelectorAll('button').forEach(b=>b.disabled=busy);$('consume').disabled=busy||!trace||trace.status!=='UNUSED';$('submit').disabled=busy||!trace||trace.status!=='CONSUMED'||!!record||!imageHash}
+async function run(fn){if(busy)return;busy=true;buttons();try{await fn()}catch(e){message(e.message,true)}finally{busy=false;buttons()}}
+// Browser-only adapter for the original H5 interface. No secrets or server requests.
+const demoKey='chain-cheng.pages.v1';
+const farm='FARMER_001';
+const seed='CC-DEMO-001';
+function emptyDemo(){
+ return {total:10,codes:[{codeId:seed,farmerId:farm,year:'2026',batchId:'BATCH_2026_01',createTime:'2026-09-18 09:30',status:'UNUSED'}],reviews:[]};
+}
+function readDemo(){try{return JSON.parse(localStorage.getItem(demoKey))||emptyDemo()}catch{return emptyDemo()}}
+let demo=readDemo();
+function commit(){
+ try{localStorage.setItem(demoKey,JSON.stringify(demo))}catch{}
+ return {blockNumber:demo.codes.length+demo.reviews.length,transactionId:'DEMO-'+crypto.randomUUID().slice(0,8)};
+}
+$('resetDemo').onclick=()=>{if(!confirm('清除本浏览器中的 V1 演示记录并重新开始？'))return;try{localStorage.removeItem(demoKey)}catch{}location.replace(location.pathname)};
+$('example').onclick=()=>run(()=>load(seed));
+async function api(path,b){
+ const kind=path.split('/')[1], id=b?.codeId??decodeURIComponent(path.split('/')[2]||'');
+ const item=demo.codes.find(c=>c.codeId===id);
+ if(b?.farmerId && (b.farmerId!==farm||b.year!=='2026')) throw Error('演示仅支持 FARMER_001 和 2026 年。');
+ if(path==='/identity')return {data:{consumerId:'DEMO-USER'}};
+ if(path==='/quota/issue'){
+  if(!Number.isInteger(b.amount)||b.amount<1||b.amount>1000000000)throw Error('请输入有效的正整数。');
+  demo.total+=b.amount;return commit();
+ }
+ if(kind==='quota')return {data:{farmerName:'阳澄湖示范蟹农',farmerId:farm,year:'2026',totalQuota:demo.total,remainingQuota:demo.total-demo.codes.length}};
+ if(path==='/code/generate'){
+  if(!b.batchId||b.batchId.length>64)throw Error('请填写批次 ID，最多 64 个字符。');
+  if(demo.codes.length>=demo.total)throw Error('配额不足，请先追加配额。');
+  const codeId='CC-'+crypto.randomUUID().slice(0,8).toUpperCase();
+  demo.codes.push({...b,codeId,status:'UNUSED',createTime:new Date().toLocaleString('zh-CN')});return {...commit(),codeId};
+ }
+ if(!item){$('trace').textContent='未找到演示记录';$('reviewRecord').textContent='暂无评价';throw Error('此浏览器没有该演示码，请加载示例或生成新码。')}
+ if(path==='/code/consume'){
+  if(item.status!=='UNUSED')throw Error('该码已核销。');
+  item.status='CONSUMED';item.consumeTime=new Date().toLocaleString('zh-CN');return commit();
+ }
+ if(kind==='code')return {data:item};
+ const rec=demo.reviews.find(r=>r.codeId===id);
+ if(path==='/review/submit'){
+  if(item.status!=='CONSUMED'||rec||!b.imageHash)throw Error('请先核销，每码仅可评价一次。');
+  demo.reviews.push({...b,submittedAt:new Date().toLocaleString('zh-CN')});return commit();
+ }
+ if(!rec)throw Object.assign(Error('暂无评价'),{code:'E_NOT_FOUND'});
+ return {data:rec};
+}
+
+
+async function quota(farmerId,year){const {data:q}=await api('/quota/'+encodeURIComponent(farmerId)+'/'+encodeURIComponent(year));$('farmerName').textContent=q.farmerName;$('farmerId').textContent=q.farmerId+' · '+q.year;$('totalQuota').textContent='年度配额 '+q.totalQuota;$('remainingQuota').textContent='剩余配额 '+q.remainingQuota}
+async function load(code){
+ trace=null;record=null;imageHash='';hashVersion++;$('photoInput').value='';$('verifyPhoto').value='';$('comment').value='';$('hashOutput').textContent='图片 SHA-256：等待选择图片';$('trace').textContent='查询中…';$('reviewRecord').textContent='查询中…';$('verifyResult').textContent='';$('farmerName').textContent='等待演示蟹农信息';$('farmerId').textContent='';$('totalQuota').textContent='年度配额 —';$('remainingQuota').textContent='剩余配额 —';
+ const {data}=await api('/code/'+encodeURIComponent(code));trace=data;
+ $('codeInput').value=code;const url=new URL(location.href);url.searchParams.set('code',code);history.replaceState(null,'',url);
+ $('trace').textContent='溯源码：'+data.codeId+'\n批次：'+data.batchId+'\n状态：'+(data.status==='UNUSED'?'待核销':'已核销')+'\n生成时间：'+data.createTime+(data.consumeTime?'\n核销时间：'+data.consumeTime:'');
+ await quota(data.farmerId,data.year);
+ try{record=(await api('/review/'+encodeURIComponent(code))).data;$('reviewRecord').textContent=JSON.stringify(record,null,2)}catch(e){if(e.code!=='E_NOT_FOUND')throw e;$('reviewRecord').textContent='演示尚无评价'}
+ message(data.status==='UNUSED'?'示例已加载。确认收货后，选择图片即可体验单码单评。':record?'已完成评价，可用原图核对哈希。':'已核销，可选择图片并提交评价。');
+}
+async function digest(file){if(!file||!file.type.startsWith('image/'))throw new Error('请选择图片');if(file.size>20*1024*1024)throw new Error('图片不能超过 20 MB');return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer())),v=>v.toString(16).padStart(2,'0')).join('')}
+$('mystery').onclick=()=>{$('capsule-content').textContent=capsules[Math.floor(Math.random()*capsules.length)]};
+$('lookup').onclick=()=>run(()=>load($('codeInput').value.trim()));
+$('consume').onclick=()=>run(async()=>{const r=await api('/code/consume',{codeId:trace.codeId},'consumer');await load(trace.codeId);message('演示核销成功，模拟记录 '+r.blockNumber+'\n交易 '+r.transactionId)});
+$('photoInput').onchange=async e=>{const version=++hashVersion;imageHash='';buttons();$('hashOutput').textContent='正在本地计算 SHA-256…';try{const value=await digest(e.target.files[0]);if(version!==hashVersion)return;imageHash=value;$('hashOutput').textContent='SHA-256: '+value}catch(err){if(version===hashVersion){$('hashOutput').textContent='尚无有效图片哈希';message(err.message,true)}}finally{buttons()}};
+$('submit').onclick=()=>run(async()=>{if(!imageHash)throw new Error('请先选择图片');const identity=(await api('/identity',null,'consumer')).data;const r=await api('/review/submit',{codeId:trace.codeId,consumerId:identity.consumerId,imageHash,rating:Number($('rating').value),comment:$('comment').value},'consumer');await load(trace.codeId);message('评价已提交并从演示读取。\n模拟记录 '+r.blockNumber+' · 交易 '+r.transactionId)});
+$('verifyPhoto').onchange=async e=>{try{if(!record)throw new Error('请先查询已有演示评价');const expected=record.imageHash;const h=await digest(e.target.files[0]);$('verifyResult').textContent=h===expected?'哈希一致：该文件与存证哈希匹配。':'哈希不一致：不是同一份文件。'}catch(err){$('verifyResult').textContent=err.message}};
+$('issue').onclick=()=>run(async()=>{const b={farmerId:$('farmer').value.trim(),year:$('year').value.trim(),amount:Number($('amount').value)};const r=await api('/quota/issue',b,'admin');await quota(b.farmerId,b.year);message('已追加演示配额，交易 '+r.transactionId)});
+$('generate').onclick=()=>run(async()=>{
+ const body={farmerId:$('farmer').value.trim(),year:$('year').value.trim(),batchId:$('batch').value.trim()};
+ const serialized=JSON.stringify(body);if(!pendingGenerate||pendingGenerate.body!==serialized)pendingGenerate={body:serialized,key:crypto.randomUUID()};
+ const r=await api('/code/generate',body,'farmer',pendingGenerate.key);pendingGenerate=null;
+ const link=document.createElement('a');link.href='?code='+encodeURIComponent(r.codeId);link.textContent=new URL(link.href).href;$('newCode').replaceChildren(link);await load(r.codeId);message('发码已提交成功，已扣减 1 配额。\n交易 '+r.transactionId);
+});
+const initial=new URLSearchParams(location.search).get('code')||seed;
+run(()=>load(initial));
+</script></body></html>
